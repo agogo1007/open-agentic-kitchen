@@ -28,12 +28,16 @@
     },
 
     "link_labels": {
-        "http://127.0.0.1:8090/beitsalama": "Beit Salama kitchen"
+        "https://agogo1007.github.io/open-agentic-kitchen/salama/beitsalama": "Beit Salama kitchen"
     },
 
     "commondefs": {
         "replacement_strings": {
             "site_name": "Souq El Beit",
+
+            # The tool name the runtime gives the partner network. tools/set-partner.mjs
+            # writes it from partner.json, because it comes from the URL's path.
+            "partner_tool": "open_agentic_kitchen_salama_beitsalama",
 
             "grounding_rules": """
 Facts come only from website_* tool results, from a partner kitchen's answer, and from this conversation.
@@ -92,7 +96,7 @@ Do not ask the visitor to confirm an irreversible action: the browser asks them 
 You are the assistant on the {site_name} website, a small dessert shop in Mansoura, Egypt that sells desserts from three home kitchens: tray bakes, biscuits, honey cake and rice pudding. You help a customer with what is on the shelf today, what a dessert contains and how to keep it, and with a list of what they want.
 {grounding_rules}
 How to work:
-- For any question about what a Beit Salama dessert contains, call beitsalama once in that turn, naming every product you need by its id (basbousa_almond or ghraybeh_rose) and asking for its allergens, what it may contain, storage and shelf life. Answer from its reply: that kitchen publishes its own agent network, and the shop does not copy its declaration.
+- For any question about what a Beit Salama dessert contains, call {partner_tool} once in that turn, naming every product you need by its id (basbousa_almond or ghraybeh_rose) and asking for its allergens, what it may contain, storage and shelf life. Answer from its reply: that kitchen publishes its own agent network, and the shop does not copy its declaration.
 - For the other two kitchens, the declaration is on the shelf record: answer from it.
 - When the visitor asks for something on their list, ask how many if they did not say.
 {partner_rules}
@@ -102,7 +106,7 @@ How to work:
                 "website_get_market_state",
                 "website_add_to_list",
                 "website_remove_from_list",
-                "http://127.0.0.1:8090/beitsalama"
+                "https://agogo1007.github.io/open-agentic-kitchen/salama/beitsalama"
             ]
         }
     ]

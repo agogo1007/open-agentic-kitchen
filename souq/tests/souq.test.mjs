@@ -242,7 +242,8 @@ class SouqTest {
     assert.ok(instructions.includes("never show its forms"));
     assert.ok(instructions.includes("always give its link from website_get_market_state"));
     // The kitchen's own agent must be the only source of its declarations.
-    assert.ok(instructions.includes("call beitsalama once in that turn"));
+    const toolName = new URL(loaded.partner.networkUrl).pathname.split("/").filter(Boolean).map((segment) => segment.replace(/[^A-Za-z0-9]+/g, "_")).join("_");
+    assert.ok(instructions.includes(`call ${toolName} once in that turn`), "The instructions must name the partner tool the runtime gives it.");
     // The one partner this site may contact is the one in partner.json.
     assert.deepEqual(loaded.manifest.allowed_peers, [new URL(loaded.partner.networkUrl).origin]);
     assert.equal(loaded.manifest.peer_policy.mode, "closed");
@@ -315,6 +316,8 @@ class SouqTest {
    * a Beit Salama allergen question from the page.
    */
   static async testSupplierDeclarationsAreNotCopied() {
+    const loaded = await SouqTest.load();
+    const partner = loaded.partner;
     const registry = await SouqTest.registry();
     const state = await SouqTest.readState(registry);
     assert.equal(state.shelf.length, 4);
@@ -329,8 +332,8 @@ class SouqTest {
     assert.deepEqual(cake.contains, ["Gluten (wheat)", "Milk", "Tree nuts", "Eggs"]);
     // The assistant is given the kitchen's page link, which it must pass on.
     const kitchen = state.suppliers.find((supplier) => supplier.kind === "agent");
-    assert.equal(kitchen.networkUrl, "http://127.0.0.1:8090/beitsalama");
-    assert.equal(kitchen.pageUrl, "http://127.0.0.1:8090/");
+    assert.equal(kitchen.networkUrl, partner.networkUrl);
+    assert.equal(kitchen.pageUrl, partner.pageUrl);
   }
 
   /**

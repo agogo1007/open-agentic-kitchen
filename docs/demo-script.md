@@ -57,8 +57,9 @@ the corrective action, because an inspector wants to see what happened, not a ti
 ## 1:00 to 1:20 - the shop asks the kitchen
 
 **Show:** switch to `souq/`. Show the two Beit Salama products with no allergen list. In the
-chat: `I am allergic to nuts. Which desserts here are safe for me?` When the consent card
-appears, pause on it, then press Allow.
+chat: `I am allergic to nuts. Which desserts here are safe for me?` If you are recording on
+two host names, the consent card appears: pause on it, then press Allow. On one host it does
+not appear, and the answer comes straight back.
 
 **Say:** "Now the shop. It stocks two of that kitchen's desserts and holds no allergen list
 at all. So its agent asks the kitchen. Here is the card: this is the request, and this is

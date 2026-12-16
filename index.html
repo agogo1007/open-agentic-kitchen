@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two agentic websites: a kitchen and the shop that sells its desserts</title>
+  <meta name="description" content="Entry for the Open Agentic Web Challenge: a home kitchen and a dessert shop, each with an agent network that runs in the visitor's browser. The shop asks the kitchen for its allergen declarations.">
+  <style>
+    :root { color-scheme: light; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #fbf5ec;
+      color: #2b1d16;
+      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    main { max-width: 46rem; padding: 2.5rem 1.5rem; }
+    h1 { font-family: Georgia, serif; font-size: clamp(1.6rem, 3.2vw, 2.2rem); line-height: 1.25; margin: 0 0 0.8rem; }
+    p { margin: 0 0 1rem; }
+    ul { list-style: none; padding: 0; margin: 1.6rem 0; display: grid; gap: 0.8rem; }
+    li a {
+      display: block;
+      background: #fffdf9;
+      border: 1px solid #e3d3bf;
+      border-radius: 12px;
+      padding: 1rem 1.2rem;
+      text-decoration: none;
+      color: #6d3a1f;
+      box-shadow: 0 1px 2px rgba(43, 29, 22, 0.06), 0 6px 18px rgba(43, 29, 22, 0.05);
+    }
+    li a:hover { border-color: #c47a4a; }
+    li strong { display: block; font-size: 1.05rem; }
+    li span { color: #6b5347; font-size: 0.92rem; }
+    .note { font-size: 0.9rem; color: #6b5347; }
+    code { background: #f2e6d6; padding: 0.1rem 0.3rem; border-radius: 4px; font-size: 0.88em; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Two agentic websites that talk to each other</h1>
+    <p>A home kitchen in Mansoura publishes its food safety records as an agent network on its own static site. The shop that sells its desserts holds no allergen list: its assistant asks the kitchen's agent, in your browser, on your own model key.</p>
+    <ul>
+      <li>
+        <a href="salama/">
+          <strong>Beit Salama, the kitchen</strong>
+          <span>Products and their allergens, food safety plans, the temperature log, shop orders. Its network is at <code>salama/beitsalama</code>.</span>
+        </a>
+      </li>
+      <li>
+        <a href="souq/">
+          <strong>Souq El Beit, the shop</strong>
+          <span>The shelf, and an assistant that asks the kitchen for a declaration instead of copying it.</span>
+        </a>
+      </li>
+    </ul>
+    <p class="note">Entry for the <a href="https://cognizant-agenticweb.devpost.com/">Open Agentic Web Challenge</a>. Both sites are demonstrations: nothing is bought, paid for or emailed. Source, MIT licensed: <a href="https://github.com/agogo1007/open-agentic-kitchen">github.com/agogo1007/open-agentic-kitchen</a>.</p>
+  </main>
+</body>
+</html>

@@ -27,6 +27,21 @@ const partner = JSON.parse(await read("partner.json"));
 const origin = new URL(partner.networkUrl).origin;
 const problems = [];
 
+/**
+ * The tool name the runtime gives a partner network: its URL's path segments, joined by
+ * underscores. The build prints it, and the agent's instructions have to name it.
+ *
+ * @param networkUrl The partner network's URL.
+ * @returns The tool name.
+ */
+function toolName(networkUrl) {
+  return new URL(networkUrl).pathname
+    .split("/")
+    .filter(Boolean)
+    .map((segment) => segment.replace(/[^A-Za-z0-9]+/g, "_"))
+    .join("_");
+}
+
 // js/data.js: the line the page reads for the kitchen's label, page and network.
 const dataPath = new URL("js/data.js", root);
 const dataBefore = await read("js/data.js");
@@ -44,7 +59,9 @@ if (!/^export const PARTNER = .*;$/m.test(dataBefore)) {
 // souq_market.hocon: the partner tool in the agent's tools, and the consent card's label.
 const hoconPath = new URL("souq_market.hocon", root);
 const hoconBefore = await read("souq_market.hocon");
-const hoconAfter = hoconBefore.replace(/"https?:\/\/[^"]*\/beitsalama"/g, `"${partner.networkUrl}"`);
+const hoconAfter = hoconBefore
+  .replace(/"https?:\/\/[^"]*\/beitsalama"/g, `"${partner.networkUrl}"`)
+  .replace(/("partner_tool":\s*")[^"]*(")/, `$1${toolName(partner.networkUrl)}$2`);
 if (!hoconAfter.includes(`"${partner.networkUrl}"`)) {
   problems.push("souq_market.hocon does not name the partner network URL after writing it.");
 } else if (hoconAfter !== hoconBefore) {

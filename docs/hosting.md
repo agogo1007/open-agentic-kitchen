@@ -25,9 +25,25 @@ access-control-allow-origin: *
 Two ways to lay it out. Either works; the second is what the folders are already shaped
 for.
 
-**One repository, two folders.** Pages serves the repository root, so the kitchen is at
-`https://<account>.github.io/<repo>/` and the shop at `https://<account>.github.io/<repo>/souq/`.
-The kitchen's network URL is `https://<account>.github.io/<repo>/beitsalama`.
+**One repository, two folders, plus a landing page.** Pages serves the repository root,
+where `index.html` lists both sites. The kitchen is at
+`https://<account>.github.io/<repo>/salama/` and the shop at
+`https://<account>.github.io/<repo>/souq/`. The kitchen's network URL is
+`https://<account>.github.io/<repo>/salama/beitsalama`.
+
+This is how it is deployed now:
+
+| What | URL |
+| --- | --- |
+| Landing page | https://agogo1007.github.io/open-agentic-kitchen/ |
+| Kitchen | https://agogo1007.github.io/open-agentic-kitchen/salama/ |
+| Kitchen network | https://agogo1007.github.io/open-agentic-kitchen/salama/beitsalama |
+| Shop | https://agogo1007.github.io/open-agentic-kitchen/souq/ |
+| Source | https://github.com/agogo1007/open-agentic-kitchen |
+
+Two GitHub Pages sites under one account share the origin `agogo1007.github.io`, so the
+runtime treats the shop's partner as first-party and shows no consent card. Serve the two
+folders on two host names, as "Run it" in the README does, to see the card.
 
 **Two repositories.** Cleaner URLs and a separate life for each business:
 `https://<account>.github.io/beitsalama/` and `https://<account>.github.io/souq/`.

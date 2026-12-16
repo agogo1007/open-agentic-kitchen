@@ -16,6 +16,15 @@ card. The answer comes from the kitchen's records.
 | `souq/` | **Souq El Beit**, a dessert shop | Sells desserts from three kitchens. For the two from Beit Salama it holds no allergen list at all: its agent asks the kitchen's network and answers from the reply. The shop's own two suppliers are described on its label, because they publish no agent network. |
 | `community/` | Shared tools | The hazard and control dataset the kitchen's plans are built from, published as plain JSON, and a dependency-free MCP server that serves it, so another kitchen can build its own network on the same data. |
 
+**Live:** the kitchen at <https://agogo1007.github.io/open-agentic-kitchen/salama/>, the shop at <https://agogo1007.github.io/open-agentic-kitchen/souq/>, both served from
+<https://github.com/agogo1007/open-agentic-kitchen> on GitHub Pages.
+
+On two host names, which is how the repository is meant to be run locally, the runtime shows
+a consent card before the shop contacts the kitchen. Deployed as above, both sites share the
+origin `agogo1007.github.io`, so the runtime treats the partner as first-party and skips the
+card. The call itself is the same either way: the kitchen's network runs in the visitor's
+browser, on the visitor's key, with only the two reads its bridge shares.
+
 Neither site has a server. Both are HTML, CSS, JavaScript and JSON, and the agent networks
 run in the visitor's browser, as the [minimum viable specification](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md)
 asks (MVP Profile 0.3).

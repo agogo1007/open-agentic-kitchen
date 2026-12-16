@@ -151,9 +151,9 @@ for itself.
 
 | Field | What goes in it |
 | --- | --- |
-| Website URL | The kitchen's site, for example `https://<host>/` |
-| Second URL (optional) | The shop's site, for example `https://<host>/souq/` |
-| Repository URL | The public repository, MIT licensed |
+| Website URL | https://agogo1007.github.io/open-agentic-kitchen/salama/ |
+| Second URL (optional) | https://agogo1007.github.io/open-agentic-kitchen/souq/ |
+| Repository URL | https://github.com/agogo1007/open-agentic-kitchen |
 | Video URL | A public YouTube link, under two minutes, with the entrant explaining the project in their own voice |
 
 The two sites must be reachable by the judges until judging ends on 18 January 2027, free
@@ -223,9 +223,9 @@ He should read these once, because they are his name and his rights:
       `souq`.
 - [ ] The chat answers the six sample queries on the kitchen and the four on the shop, with
       the entrant's own key, on the hosted sites, not just on localhost.
-- [ ] The consent card appears before the shop contacts the kitchen, declining gives an
-      honest answer, and the kitchen's own site log shows nothing arriving before the
-      visitor allows it.
+- [ ] The shop answers a Beit Salama allergen question on the hosted site, from the
+      kitchen's own declaration. On the two-host local setup, the consent card appears
+      before the call and declining gives an honest answer.
 - [ ] The video is under two minutes, public on YouTube, and the entrant explains the
       project in it.
 - [ ] The repository is public and shows the MIT licence.

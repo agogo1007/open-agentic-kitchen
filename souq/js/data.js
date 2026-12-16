@@ -19,7 +19,7 @@ export const SHOP = {
 // The kitchen whose agent network this site asks. tools/set-partner.mjs writes this line
 // from partner.json, together with the network URL in souq.hocon and the origin in
 // agent-manifest.json.
-export const PARTNER = {"label":"Beit Salama kitchen","pageUrl":"http://127.0.0.1:8090/","networkUrl":"http://127.0.0.1:8090/beitsalama"};
+export const PARTNER = {"label":"Beit Salama kitchen","pageUrl":"https://agogo1007.github.io/open-agentic-kitchen/salama/","networkUrl":"https://agogo1007.github.io/open-agentic-kitchen/salama/beitsalama"};
 
 // The shop's own words for a product whose declaration it does not hold.
 export const ASK_SUPPLIER = "The shop does not copy this kitchen's declaration: ask the kitchen's own agent for it.";
