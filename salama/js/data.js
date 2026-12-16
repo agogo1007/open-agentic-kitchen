@@ -1,0 +1,225 @@
+// Beit Salama's own records: the kitchen, its products, its process steps and its
+// temperature stations. One source for the page, for the agents' read actions and for
+// the bridge that other agent websites call. Facts are read from here, never written
+// into an agent's instructions, so the page and the assistant cannot drift apart.
+
+export const KITCHEN = {
+  name: "Beit Salama",
+  nameAr: "بيت سلامة",
+  kind: "Home kitchen and small bakery",
+  city: "Mansoura, Egypt",
+  hours: "Sunday to Thursday, 9:00-18:00. Closed Friday.",
+  pickup: "Pickup from the kitchen in Mansoura, El-Gomhoria Street, by appointment.",
+  delivery: "Delivery inside Mansoura only, at least two days ahead. No delivery outside Mansoura.",
+  email: "orders@beitsalama.example",
+  note: "Demonstration site for the Open Agentic Web Challenge. No money is taken and nothing is emailed from this page.",
+  standards: [
+    {
+      code: "CXC 1-1969",
+      title: "Codex Alimentarius, General Principles of Food Hygiene (revised 2020), HACCP annex",
+      why: "The seven HACCP principles this plan follows: hazard analysis, critical control points, limits, monitoring, corrective action, verification and records.",
+    },
+    {
+      code: "Law 1/2017",
+      title: "Egypt, Law No. 1 of 2017 establishing the National Food Safety Authority (NFSA)",
+      why: "The Egyptian food safety authority that inspects and registers food establishments.",
+    },
+    {
+      code: "NFSA Decision 11/2020",
+      title: "NFSA board decision on rules for implementing food safety requirements in food establishments",
+      why: "The establishment rules a small kitchen in Egypt is measured against.",
+    },
+  ],
+};
+
+// The allergen vocabulary of the Codex/EU list, in the words a shopkeeper uses.
+export const ALLERGENS = {
+  gluten: "Gluten (wheat)",
+  milk: "Milk",
+  tree_nuts: "Tree nuts",
+  sesame: "Sesame",
+  eggs: "Eggs",
+  peanuts: "Peanuts",
+  soy: "Soy",
+  sulphites: "Sulphites",
+  mustard: "Mustard",
+  celery: "Celery",
+};
+
+// Each product lists its own ingredients and allergens, and the steps it goes through.
+// "mayContain" is cross-contact from the kitchen's shared trays and oven, not an
+// ingredient.
+export const PRODUCTS = [
+  {
+    id: "basbousa_almond",
+    name: "Basbousa with almonds",
+    nameAr: "بسبوسة باللوز",
+    summary: "Semolina tray bake with ghee, yogurt and a layer of almonds, cut into twelve pieces.",
+    ingredients: ["Semolina (wheat)", "Ghee (milk)", "Yogurt (milk)", "Sugar", "Almonds", "Rose water", "Baking powder"],
+    allergens: ["gluten", "milk", "tree_nuts"],
+    mayContain: ["sesame"],
+    mayContainWhy: "Baked on the trays used for the date and sesame bars.",
+    storage: "Ambient, 4-25 °C, dry and away from sunlight, in a closed box.",
+    shelfLife: "5 days ambient, 10 days refrigerated.",
+    pricePerBox: 120,
+    boxSize: "12 pieces",
+    steps: ["receive", "bake", "cool", "pack", "allergen_control"],
+  },
+  {
+    id: "date_walnut_bars",
+    name: "Date and walnut bars",
+    nameAr: "بار التمر والجوز",
+    summary: "No-bake bars of Egyptian dates, walnuts and tahini, rolled in oats, cut into ten.",
+    ingredients: ["Dates", "Walnuts", "Tahini (sesame)", "Rolled oats (gluten)", "Honey"],
+    allergens: ["tree_nuts", "sesame", "gluten"],
+    mayContain: ["milk"],
+    mayContainWhy: "Rolled on the bench used for the ghee products after cleaning.",
+    storage: "Ambient, 4-25 °C, dry, in a closed box.",
+    shelfLife: "14 days ambient.",
+    pricePerBox: 150,
+    boxSize: "10 pieces",
+    steps: ["receive", "pack", "allergen_control"],
+  },
+  {
+    id: "kunafa_cream",
+    name: "Kunafa with cream",
+    nameAr: "كنافة بالقشطة",
+    summary: "Kataifi baked with ghee and filled with cream and pistachio, served cold. Made to order.",
+    ingredients: ["Kataifi (wheat)", "Ghee (milk)", "Cream (milk)", "Sugar", "Pistachio", "Rose water"],
+    allergens: ["gluten", "milk", "tree_nuts"],
+    mayContain: [],
+    mayContainWhy: "",
+    storage: "Refrigerated, 0-5 °C, covered, and eaten cold.",
+    shelfLife: "48 hours refrigerated. Not kept at room temperature.",
+    pricePerBox: 180,
+    boxSize: "One tray, 8 pieces",
+    steps: ["receive", "bake", "cool", "cold_hold", "pack", "allergen_control"],
+  },
+  {
+    id: "ghraybeh_rose",
+    name: "Rose ghraybeh",
+    nameAr: "غريبة بالورد",
+    summary: "Short ghee and flour biscuits with rose water, no nuts in the recipe, cut into sixteen.",
+    ingredients: ["Flour (wheat)", "Ghee (milk)", "Icing sugar", "Cornflour", "Rose water"],
+    allergens: ["gluten", "milk"],
+    mayContain: ["tree_nuts"],
+    mayContainWhy: "Baked in the same oven and on the same trays as the almond and pistachio products.",
+    storage: "Ambient, 4-25 °C, dry, in a closed box.",
+    shelfLife: "21 days ambient.",
+    pricePerBox: 100,
+    boxSize: "16 pieces",
+    steps: ["receive", "bake", "cool", "pack", "allergen_control"],
+  },
+];
+
+// One entry per process step, with the hazard, the control, the limit, who watches it,
+// what to do when it fails and what is written down. "ccp" marks a critical control
+// point; the rest are prerequisite programmes.
+export const PROCESS_STEPS = {
+  receive: {
+    name: "Receiving dairy, nuts and dates",
+    kind: "Prerequisite programme",
+    ccp: false,
+    hazard: "Mouldy or pest-damaged nuts and dates, and dairy delivered warm, which shortens its life.",
+    control: "Buy from named suppliers with a delivery note, check the packaging and the temperature of dairy at the door.",
+    criticalLimit: "Dairy at 5 °C or colder on arrival; packaging intact; no pests or mould.",
+    monitoring: "The person receiving checks each delivery and writes the supplier, the date and the dairy temperature.",
+    corrective: "Refuse the delivery and record why. Use another supplier for that item.",
+    record: "Delivery record: supplier, date, item, dairy temperature, accepted or refused.",
+  },
+  bake: {
+    name: "Baking",
+    kind: "Critical control point",
+    ccp: true,
+    hazard: "Pathogens such as Salmonella surviving in an underbaked crumb.",
+    control: "Bake at 180 °C for the full time for the product, then probe the centre of one piece from the batch.",
+    criticalLimit: "Core temperature of 85 °C or more, held for one minute.",
+    monitoring: "Probe one piece from every batch and write the reading on the bake record.",
+    corrective: "Bake longer and probe again. Discard the batch if it stays under 85 °C.",
+    record: "Bake record: batch, product, oven setting, core temperature, time, baker.",
+  },
+  cool: {
+    name: "Cooling",
+    kind: "Critical control point",
+    ccp: true,
+    hazard: "Spore-formers and other bacteria growing while a warm bake cools slowly.",
+    control: "Cool in a thin layer or on a rack, away from the oven, then refrigerate what the product needs.",
+    criticalLimit: "From 60 °C to 21 °C within 2 hours, and to 5 °C within 6 hours in total.",
+    monitoring: "Probe and write the temperature at the start, at 2 hours and at 6 hours.",
+    corrective: "Discard the batch if it misses the 2-hour or the 6-hour limit.",
+    record: "Cooling record: batch, start time and temperature, 2-hour and 6-hour readings.",
+  },
+  cold_hold: {
+    name: "Cold holding cream products",
+    kind: "Critical control point",
+    ccp: true,
+    hazard: "Growth of Listeria and other pathogens in cream kept too warm.",
+    control: "Keep cream and cream-filled products in the cream fridge, covered and dated.",
+    criticalLimit: "0-5 °C, checked at the start and the end of every shift.",
+    monitoring: "Read the fridge thermometer and write the reading twice a day.",
+    corrective: "Move the product to a working fridge, or discard it if it stood above 5 °C for more than 4 hours. Call the technician.",
+    record: "Fridge log: date, time, reading, action taken.",
+  },
+  pack: {
+    name: "Packing and labelling",
+    kind: "Prerequisite programme",
+    ccp: false,
+    hazard: "Wrong or missing allergen and date information, and contamination from hands or packaging.",
+    control: "Pack with clean hands and clean boxes, and put the product name, allergens, storage and date on every box.",
+    criticalLimit: "Every box carries the product name, the allergen list, the storage line and the packing date.",
+    monitoring: "Check the first and the last box of each run.",
+    corrective: "Repack or relabel the boxes before they leave the kitchen.",
+    record: "Packing record: date, product, number of boxes, label checked by.",
+  },
+  allergen_control: {
+    name: "Allergen cross-contact",
+    kind: "Prerequisite programme",
+    ccp: false,
+    hazard: "Nut, sesame, gluten or milk traces reaching a product that does not list them.",
+    control: "Keep nuts and sesame on their own trays and utensils, clean the bench and the trays between runs, and bake nut-free products first.",
+    criticalLimit: "Separate trays and utensils for nuts and sesame; bench and trays cleaned between runs.",
+    monitoring: "The baker checks the clean-down before each run and writes it on the packing record.",
+    corrective: "Stop, clean again, and relabel or discard what was made on a dirty surface.",
+    record: "Clean-down record: time, surface, who checked.",
+  },
+};
+
+// The stations the kitchen takes readings at, with the limit that applies to each.
+export const STATIONS = [
+  {
+    id: "fridge_cream",
+    name: "Cream fridge",
+    unit: "°C",
+    min: -1,
+    max: 5,
+    rule: "Cold holding: 0-5 °C.",
+    corrective: "Move the product to a working fridge, or discard it if it stood above 5 °C for more than 4 hours. Call the technician and record the action.",
+  },
+  {
+    id: "freezer_nuts",
+    name: "Nut and date freezer",
+    unit: "°C",
+    min: -30,
+    max: -18,
+    rule: "Frozen storage: -18 °C or colder.",
+    corrective: "Move the stock to another freezer. If it thawed above -18 °C, use it for a baked product the same day or discard it.",
+  },
+  {
+    id: "oven_core",
+    name: "Bake core temperature",
+    unit: "°C",
+    min: 85,
+    max: 120,
+    rule: "Baking CCP: core temperature of 85 °C or more.",
+    corrective: "Bake longer and probe again. Discard the batch if it stays under 85 °C.",
+  },
+  {
+    id: "cooling_2h",
+    name: "Cooling, first 2 hours",
+    unit: "°C",
+    min: 0,
+    max: 21,
+    rule: "Cooling: 60 °C to 21 °C within 2 hours.",
+    corrective: "Discard the batch if it is still above 21 °C after 2 hours.",
+  },
+];

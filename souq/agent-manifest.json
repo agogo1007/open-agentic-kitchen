@@ -1,0 +1,82 @@
+{
+  "brand": "Souq El Beit assistant",
+  "networks": [
+    {
+      "name": "souq_market",
+      "front_man": "souq_assistant",
+      "hocon": "./souq_market.network.json",
+      "description": "Ask what is on the shelf, what a dessert contains and how to keep it. For a Beit Salama dessert the shop asks that kitchen's own agent.",
+      "tags": [
+        "agentified-website",
+        "marketplace",
+        "agent-to-agent",
+        "open-agentic-web-challenge"
+      ],
+      "sample_queries": [
+        "What is on the shelf today?",
+        "I am allergic to nuts. Which desserts here are safe for me?",
+        "Which of these come from Beit Salama, and how should I keep them?",
+        "Add two boxes of ghraybeh to my list."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://127.0.0.1:8090"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This site calls the partner kitchens in allowed_peers after the visitor agrees on a card."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "souq_market",
+    "front_man": "souq_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f5f5b"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "souq_market",
+        "front_man": "souq_assistant",
+        "aliases": [
+          "souq_market",
+          "souq_assistant"
+        ],
+        "url": "souq_market"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_market_state",
+      "add_to_list",
+      "remove_from_list"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "beitsalama",
+      "front_man": "salama_assistant",
+      "aliases": [
+        "beitsalama",
+        "salama_assistant"
+      ],
+      "url": "beitsalama"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beit Salama · a home kitchen in Mansoura, with its food safety records open</title>
+  <meta name="description" content="Beit Salama is a small home kitchen in Mansoura. This site publishes its allergen declarations, its HACCP-lite safety plans and its temperature log, and an agent network any other agent website can ask.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assistant.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="site-header">
+    <p class="brand"><span class="brand-ar" lang="ar" dir="rtl">بيت سلامة</span><span class="brand-en">Beit Salama</span></p>
+    <nav aria-label="Sections">
+      <a href="#products">Products</a>
+      <a href="#safety">Safety plan</a>
+      <a href="#log">Temperature log</a>
+      <a href="#orders">Shop orders</a>
+      <a href="#assistant">Assistant</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <h1>A home kitchen in Mansoura that shows its food safety work.</h1>
+      <p class="lede">Four products, the allergens each one declares, the limits the kitchen works to, and the readings it takes. The page runs the same checks the assistant does, and other agent websites can ask this kitchen for a declaration in the visitor's own browser.</p>
+      <p class="demo-note" id="demo-note">Demonstration site built for the Open Agentic Web Challenge. Nothing is bought, paid for or emailed here, and the kitchen is a demo kitchen.</p>
+    </section>
+
+    <section id="products" aria-labelledby="products-heading">
+      <h2 id="products-heading">Products</h2>
+      <p class="muted">Every box carries its allergen list and packing date. Prices are per box, in Egyptian pounds.</p>
+      <div id="product-grid" class="grid"></div>
+    </section>
+
+    <section id="safety" aria-labelledby="safety-heading">
+      <h2 id="safety-heading">Safety plan</h2>
+      <p>Pick a product and the page builds its plan from the kitchen's own step catalogue: the hazard at each step, the control, the limit, who watches it, what happens when it fails, and what is written down. Ask the assistant for the same plan in the chat, or for the plan as Markdown.</p>
+      <form id="plan-form" class="panel inline-form">
+        <label for="plan-product">Product</label>
+        <select id="plan-product"></select>
+        <button id="plan-build" type="submit">Build the plan</button>
+        <button id="plan-export" type="button" class="secondary">Export the newest plan</button>
+      </form>
+      <p id="plan-message" class="message" role="status"></p>
+      <div id="plan-output" class="stack"></div>
+
+      <h3>Limits this kitchen works to</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Step</th><th>Kind</th><th>Limit</th><th>Monitoring</th></tr>
+          </thead>
+          <tbody id="ccp-body"></tbody>
+        </table>
+      </div>
+      <p class="muted">The plan follows the Codex HACCP principles (CXC 1-1969) that Egypt's NFSA rules are built on. It is not a substitute for an official inspection.</p>
+    </section>
+
+    <section id="log" aria-labelledby="log-heading">
+      <h2 id="log-heading">Temperature log</h2>
+      <p>Readings taken today. A reading outside its limit is kept as a deviation with the corrective action, because an inspector wants to see what happened, not a tidy page.</p>
+      <form id="log-form" class="panel inline-form">
+        <label for="log-station">Station</label>
+        <select id="log-station"></select>
+        <label for="log-temp">Reading (°C)</label>
+        <input id="log-temp" type="number" step="0.1" min="-40" max="250" required>
+        <label for="log-time">Time</label>
+        <input id="log-time" type="time" required>
+        <button id="log-save" type="submit">Record the reading</button>
+      </form>
+      <p id="log-message" class="message" role="status"></p>
+      <p id="log-empty" class="muted">No readings yet in this tab.</p>
+      <div class="table-wrap">
+        <table id="log-table">
+          <thead>
+            <tr><th>Time</th><th>Station</th><th>Reading</th><th>Status</th><th></th></tr>
+          </thead>
+          <tbody id="log-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="orders" aria-labelledby="orders-heading">
+      <h2 id="orders-heading">Shop orders</h2>
+      <p id="order-note">Shops order by the box. The kitchen needs two days' notice, takes at most 200 boxes in one order, and replies by email with a pickup time.</p>
+      <p id="delivery-note">Delivery is inside Mansoura only. Pickup is from the kitchen by appointment.</p>
+      <form id="request-form" class="panel form-grid">
+        <label for="request-product">Product</label>
+        <select id="request-product"></select>
+        <label for="request-boxes">Boxes</label>
+        <input id="request-boxes" type="number" min="1" max="200" value="10" required>
+        <label for="request-shop">Shop name</label>
+        <input id="request-shop" type="text" maxlength="80" required>
+        <label for="request-contact">Phone or email</label>
+        <input id="request-contact" type="text" maxlength="120" required>
+        <label for="request-date">Needed by</label>
+        <input id="request-date" type="date" required>
+        <label for="request-note">Note</label>
+        <textarea id="request-note" maxlength="300" rows="2"></textarea>
+        <button id="request-submit" type="submit">Send the request</button>
+      </form>
+      <p id="request-message" class="message" role="status"></p>
+      <ul id="request-list" class="list"></ul>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Beit Salama</h2>
+      <p>Ask about allergens, storage, shelf life or a safety plan, log a temperature reading, or order boxes for a shop. The assistant reads this page's own records and runs the same checks the page does.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Beit Salama</strong> · a demonstration home kitchen in Mansoura, Egypt. No real orders, payments or deliveries.</p>
+    <p>Standards this plan follows: Codex Alimentarius CXC 1-1969 (2020); Egypt Law 1/2017 and NFSA Decision 11/2020.</p>
+    <p>Code under the MIT licence. The agent network is described in <a href="agent-manifest.json">agent-manifest.json</a> and <a href="beitsalama.network.json">beitsalama.network.json</a>. The hazard and control dataset behind every plan here is published for anyone to reuse: <a href="safety-data/hazards.json">safety-data/hazards.json</a>.</p>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+</body>
+</html>

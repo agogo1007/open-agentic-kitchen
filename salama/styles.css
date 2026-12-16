@@ -1,0 +1,453 @@
+/* Beit Salama: one warm palette, plain HTML, no external fonts or images. */
+
+:root {
+  --ink: #2b1d16;
+  --ink-soft: #6b5347;
+  --cream: #fbf5ec;
+  --card: #fffdf9;
+  --line: #e3d3bf;
+  --terra: #8a4b2a;
+  --terra-dark: #6d3a1f;
+  --accent: #c47a4a;
+  --ok: #2f6b46;
+  --warn: #a5351f;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(43, 29, 22, 0.06), 0 6px 18px rgba(43, 29, 22, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.25;
+  margin: 0 0 0.5rem;
+}
+
+h1 {
+  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+}
+
+h2 {
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  margin-top: 0;
+}
+
+h3 {
+  font-size: 1.1rem;
+}
+
+p {
+  margin: 0 0 0.8rem;
+}
+
+a {
+  color: var(--terra-dark);
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  background: var(--card);
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 1.1rem clamp(1rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 253, 249, 0.9);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  backdrop-filter: blur(6px);
+}
+
+.brand {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.brand-ar {
+  font-family: "Noto Naskh Arabic", "Traditional Arabic", Georgia, serif;
+  font-size: 1.5rem;
+  color: var(--terra);
+}
+
+.brand-en {
+  font-family: Georgia, serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  font-size: 0.95rem;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--ink-soft);
+  padding: 0.2rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+nav a:hover,
+nav a:focus {
+  color: var(--terra-dark);
+  border-bottom-color: var(--accent);
+}
+
+main {
+  padding: 0 clamp(1rem, 4vw, 3rem) 3rem;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+section {
+  padding: 2.4rem 0 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+
+section:last-of-type {
+  border-bottom: none;
+}
+
+.hero {
+  padding-top: 2.8rem;
+}
+
+.lede {
+  font-size: 1.08rem;
+  max-width: 62ch;
+  color: var(--ink-soft);
+}
+
+.demo-note {
+  display: inline-block;
+  font-size: 0.9rem;
+  background: #f7ead9;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  color: var(--terra-dark);
+}
+
+.muted {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  margin: 1rem 0 0.5rem;
+}
+
+.stack {
+  display: grid;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+  box-shadow: var(--shadow);
+}
+
+.product h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.35rem;
+}
+
+.product dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem 0.7rem;
+  margin: 0.6rem 0 0;
+  font-size: 0.9rem;
+}
+
+.product dt {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.product dd {
+  margin: 0;
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+  box-shadow: var(--shadow);
+}
+
+.inline-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 0.8rem;
+  align-items: end;
+}
+
+.form-grid {
+  display: grid;
+  gap: 0.6rem 0.9rem;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  align-items: end;
+}
+
+label {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  margin-bottom: 0.15rem;
+}
+
+select,
+input,
+textarea {
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+
+.inline-form select,
+.inline-form input {
+  width: auto;
+  min-width: 9rem;
+}
+
+select:focus,
+input:focus,
+textarea:focus,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 999px;
+  border: 1px solid var(--terra);
+  background: var(--terra);
+  color: #fff;
+  padding: 0.5rem 1.1rem;
+}
+
+button:hover {
+  background: var(--terra-dark);
+}
+
+button.secondary {
+  background: transparent;
+  color: var(--terra-dark);
+}
+
+button.secondary:hover {
+  background: #f3e3d3;
+}
+
+.link-button {
+  background: none;
+  border: none;
+  color: var(--terra-dark);
+  padding: 0;
+  text-decoration: underline;
+  font-size: 0.9rem;
+}
+
+.message {
+  min-height: 1.4rem;
+  font-size: 0.92rem;
+  color: var(--terra-dark);
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  margin: 0.8rem 0;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.88rem;
+}
+
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  background: #f7edde;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.row-ok td:first-child {
+  border-left: 3px solid var(--ok);
+}
+
+.row-deviation td:first-child {
+  border-left: 3px solid var(--warn);
+}
+
+.row-deviation td {
+  background: #fdf1ee;
+}
+
+.plan h3 {
+  margin-bottom: 0.2rem;
+}
+
+.plan table {
+  margin-top: 0.6rem;
+  font-size: 0.84rem;
+}
+
+.row-actions {
+  margin-top: 0.7rem;
+}
+
+.list {
+  padding-left: 1.1rem;
+  font-size: 0.92rem;
+}
+
+.list li {
+  margin-bottom: 0.3rem;
+}
+
+.assistant {
+  padding-bottom: 2.5rem;
+}
+
+.assistant-note {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+#assistant-status {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 1.6rem clamp(1rem, 4vw, 3rem) 2.4rem;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  background: #f7eee1;
+}
+
+/* The confirmation dialog site.js adds to <body>. */
+.assistant-review {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.2rem 1.3rem;
+  max-width: 30rem;
+  background: var(--card);
+  color: var(--ink);
+}
+
+.assistant-review::backdrop {
+  background: rgba(43, 29, 22, 0.35);
+}
+
+.assistant-review h2 {
+  font-size: 1.15rem;
+}
+
+.assistant-review dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.2rem 0.8rem;
+  font-size: 0.9rem;
+  margin: 0.8rem 0;
+}
+
+.assistant-review dt {
+  color: var(--ink-soft);
+}
+
+.assistant-review dd {
+  margin: 0;
+}
+
+.assistant-review pre {
+  font-size: 0.75rem;
+  overflow-x: auto;
+  background: #f7eee1;
+  padding: 0.5rem;
+  border-radius: 8px;
+}
+
+.assistant-review button {
+  margin-right: 0.5rem;
+}
+
+.assistant-decline {
+  background: transparent;
+  color: var(--terra-dark);
+}
+
+@media (max-width: 560px) {
+  .site-header {
+    position: static;
+  }
+
+  .inline-form select,
+  .inline-form input {
+    min-width: 0;
+    width: 100%;
+  }
+}

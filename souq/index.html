@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Souq El Beit · a small dessert shop that asks its kitchens, agent to agent</title>
+  <meta name="description" content="Souq El Beit is a small dessert shop in Mansoura. Its assistant answers allergen questions by asking each kitchen's own agent website, in the visitor's browser.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assistant.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+  <header class="site-header">
+    <p class="brand"><span class="brand-ar" lang="ar" dir="rtl">سوق البيت</span><span class="brand-en">Souq El Beit</span></p>
+    <nav aria-label="Sections">
+      <a href="#shelf">The shelf</a>
+      <a href="#list">Your list</a>
+      <a href="#assistant">Assistant</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <h1>A small shop that asks its kitchens instead of copying their labels.</h1>
+      <p class="lede">Two of the desserts here come from a kitchen that publishes its own agent network. For those, this page holds no allergen list at all: the assistant asks the kitchen's own agent, in your browser, and the answer comes from the kitchen's records. The other two come with a label the shop keeps on paper.</p>
+      <p class="demo-note" id="demo-note">Demonstration site for the Open Agentic Web Challenge. Nothing is bought or paid for here.</p>
+    </section>
+
+    <section id="shelf" aria-labelledby="shelf-heading">
+      <h2 id="shelf-heading">The shelf today</h2>
+      <p class="muted">What arrived this morning, from three kitchens in Mansoura.</p>
+      <div id="shelf-grid" class="grid"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Product</th><th>Kitchen</th><th>Price</th><th>On the shelf</th><th>Keep it</th></tr>
+          </thead>
+          <tbody id="shelf-body"></tbody>
+        </table>
+      </div>
+      <p id="counter-note">Ask at the counter for anything that is sold out; the kitchens bake to order two days ahead.</p>
+    </section>
+
+    <section id="list" aria-labelledby="list-heading">
+      <h2 id="list-heading">Your list</h2>
+      <p>Put what you want on a list while you decide. The list lives in this tab, and the shop's assistant can add to it or take something off.</p>
+      <p id="list-empty" class="muted">Nothing on your list yet.</p>
+      <p id="list-message" class="message" role="status"></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Product</th><th>How many</th><th>Price</th><th></th></tr>
+          </thead>
+          <tbody id="list-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask Souq El Beit</h2>
+      <p>Ask what is on the shelf, what a product contains, or how to keep it. For a Beit Salama product, the assistant asks that kitchen's agent for the declaration, and you agree before anything is sent.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. When the assistant asks another site, a card shows you the request first.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Souq El Beit</strong> · a demonstration dessert shop in Mansoura, Egypt. No real sales.</p>
+    <p>This site's assistant asks the kitchen's agent network at <span id="partner-url">the Beit Salama site</span>. Code under the MIT licence.</p>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+</body>
+</html>

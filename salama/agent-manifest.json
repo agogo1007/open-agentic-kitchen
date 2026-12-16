@@ -1,0 +1,88 @@
+{
+  "brand": "Beit Salama assistant",
+  "networks": [
+    {
+      "name": "beitsalama",
+      "front_man": "salama_assistant",
+      "hocon": "./beitsalama.network.json",
+      "description": "Ask this kitchen about allergens, storage and safety plans, log a temperature reading, or order boxes for a shop.",
+      "tags": [
+        "agentified-website",
+        "food-safety",
+        "small-business",
+        "open-agentic-web-challenge"
+      ],
+      "sample_queries": [
+        "Which of your products contain nuts?",
+        "What are the allergens in the date and walnut bars, and how long do they keep?",
+        "Build a safety plan for the kunafa with cream and tell me its critical limits.",
+        "The cream fridge is at 8 °C right now. Log it at 10:15.",
+        "I run a shop in Talkha and need 20 boxes of basbousa next Thursday. Can you do it?",
+        "Do you deliver to Alexandria?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This site calls no other site. Other agent websites may call this network and get the reads its bridge shares with them."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "beitsalama",
+    "front_man": "salama_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#8a4b2a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "beitsalama",
+        "front_man": "salama_assistant",
+        "aliases": [
+          "beitsalama",
+          "salama_assistant"
+        ],
+        "url": "beitsalama"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_kitchen_state",
+      "list_products",
+      "look_up_product",
+      "log_temperature",
+      "delete_temperature_entry",
+      "build_safety_plan",
+      "delete_plan",
+      "export_safety_plan",
+      "request_quote"
+    ]
+  }
+}

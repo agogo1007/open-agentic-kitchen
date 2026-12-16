@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "souq_market"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

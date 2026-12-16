@@ -1,0 +1,280 @@
+/* Souq El Beit: the shop's own palette, plain HTML, no external fonts or images. */
+
+:root {
+  --ink: #16211f;
+  --ink-soft: #4f6360;
+  --paper: #f4f7f5;
+  --card: #ffffff;
+  --line: #cfe0da;
+  --deep: #1f5f5b;
+  --deep-dark: #164742;
+  --accent: #3f8f7d;
+  --ok: #2f6b46;
+  --warn: #a5351f;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(22, 33, 31, 0.06), 0 6px 18px rgba(22, 33, 31, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.25;
+  margin: 0 0 0.5rem;
+}
+
+h1 {
+  font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+}
+
+h2 {
+  font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+  margin-top: 0;
+}
+
+p {
+  margin: 0 0 0.8rem;
+}
+
+a {
+  color: var(--deep-dark);
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  background: var(--card);
+  padding: 0.5rem 0.8rem;
+  border-radius: 8px;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 1.1rem clamp(1rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.9);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  backdrop-filter: blur(6px);
+}
+
+.brand {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.brand-ar {
+  font-family: "Noto Naskh Arabic", "Traditional Arabic", Georgia, serif;
+  font-size: 1.5rem;
+  color: var(--deep);
+}
+
+.brand-en {
+  font-family: Georgia, serif;
+  font-size: 1.05rem;
+  color: var(--ink-soft);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  font-size: 0.95rem;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--ink-soft);
+  padding: 0.2rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+nav a:hover,
+nav a:focus {
+  color: var(--deep-dark);
+  border-bottom-color: var(--accent);
+}
+
+main {
+  padding: 0 clamp(1rem, 4vw, 3rem) 3rem;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+section {
+  padding: 2.4rem 0 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+
+section:last-of-type {
+  border-bottom: none;
+}
+
+.hero {
+  padding-top: 2.8rem;
+}
+
+.lede {
+  font-size: 1.08rem;
+  max-width: 62ch;
+  color: var(--ink-soft);
+}
+
+.demo-note {
+  display: inline-block;
+  font-size: 0.9rem;
+  background: #e4f0ec;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  color: var(--deep-dark);
+}
+
+.muted {
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  margin: 1rem 0;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+  box-shadow: var(--shadow);
+}
+
+.product h3 {
+  font-size: 1.02rem;
+  margin-bottom: 0.2rem;
+}
+
+.product p {
+  font-size: 0.92rem;
+  margin-bottom: 0.4rem;
+}
+
+.stock {
+  font-weight: 600;
+  color: var(--ok);
+}
+
+.stock.out {
+  color: var(--warn);
+}
+
+.message {
+  min-height: 1.4rem;
+  font-size: 0.92rem;
+  color: var(--deep-dark);
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+  margin: 0.8rem 0;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.9rem;
+}
+
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  background: #e8f1ee;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 999px;
+  border: 1px solid var(--deep);
+  background: var(--deep);
+  color: #fff;
+  padding: 0.5rem 1.1rem;
+}
+
+button:hover {
+  background: var(--deep-dark);
+}
+
+.link-button {
+  background: none;
+  border: none;
+  color: var(--deep-dark);
+  padding: 0;
+  text-decoration: underline;
+  font-size: 0.9rem;
+}
+
+.assistant-note {
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+
+#assistant-status {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 1.6rem clamp(1rem, 4vw, 3rem) 2.4rem;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  background: #e8f1ee;
+}
+
+@media (max-width: 560px) {
+  .site-header {
+    position: static;
+  }
+}
